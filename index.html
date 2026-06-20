@@ -1,0 +1,911 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #F6F0E2;
+    --paper: #FBF7EC;
+    --card: #EFE6D2;
+    --ink: #2B2620;
+    --ink-soft: #6b6053;
+    --line: #CBBE9F;
+
+    --green: #3D5C3A;          --green-soft: #e3e9df;
+    --terracotta: #B5562D;     --terracotta-soft: #f3e3d8;
+    --mustard: #C68A1F;        --mustard-soft: #f6ead0;
+    --wheat: #8C6A4A;          --wheat-soft: #ece2d4;
+    --sand: #B79962;           --sand-soft: #f1e8d6;
+    --chili: #9C3B2E;          --chili-soft: #f1dcd6;
+    --plum: #6B4A6B;           --plum-soft: #e9e0e9;
+    --amber: #B8860B;          --amber-soft: #f3e6c4;
+    --slate: #4F6B7A;          --slate-soft: #dee8eb;
+    --caramel: #8A5A2B;        --caramel-soft: #ecdfcf;
+    --olive: #6B7C32;          --olive-soft: #e6eacf;
+    --rose: #B5667A;           --rose-soft: #f1dde3;
+    --teal: #2E7A72;           --teal-soft: #dceae7;
+    --lavender: #7A5FA3;       --lavender-soft: #e8e1f0;
+    --gray: #6B655A;           --gray-soft: #e7e3da;
+    --radius: 6px;
+  }
+  *{box-sizing:border-box;}
+  body, .app{ margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing:antialiased; }
+  .app{ min-height:100%; padding-bottom:60px;}
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; margin:0;}
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .header{ background: var(--green); color: var(--paper); padding: 22px 24px 18px; position: relative; overflow: hidden; }
+  .header::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px); pointer-events:none; }
+  .header-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; position:relative; z-index:1;}
+  .header h1{ font-size: 26px; color:#FBF7EC;}
+  .header .sub{ font-family:'IBM Plex Mono', monospace; font-size:12px; opacity:0.8; margin-top:4px; letter-spacing:0.03em;}
+  .stamp-badge{ border: 2px solid #FBF7EC; border-radius: 999px; color: #FBF7EC; font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 14px; transform: rotate(-4deg); white-space:nowrap; opacity:0.92; }
+  .ghost-btn{ background:transparent; color:#FBF7EC; border:1px solid rgba(251,247,236,0.5); }
+  .ghost-btn:hover{ background:rgba(251,247,236,0.12); }
+
+  .banner{ background: var(--mustard-soft); color:#5c4111; border-bottom:1px solid var(--mustard); font-size:12px; padding:9px 20px; text-align:center; }
+
+  .tabs{ display:flex; gap:2px; background:var(--paper); border-bottom:1px solid var(--line); overflow-x:auto; position: sticky; top:0; z-index:10; }
+  .tab{ padding:13px 18px; cursor:pointer; font-size:14px; font-weight:600; color:var(--ink-soft); border-bottom:3px solid transparent; white-space:nowrap; user-select:none; }
+  .tab:hover{ color:var(--ink); }
+  .tab.active{ color:var(--green); border-bottom-color:var(--terracotta); }
+
+  .content{ max-width: 1080px; margin:0 auto; padding: 22px 20px 10px; }
+
+  .row{ display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start;}
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  .btn{ font-family:'Inter',sans-serif; font-weight:600; font-size:13px; background:var(--green); color:#FBF7EC; border:none; border-radius:5px; padding:9px 16px; cursor:pointer; letter-spacing:0.01em; }
+  .btn:hover{ background:#334d30; }
+  .btn.secondary{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .btn.secondary:hover{ background:var(--card); }
+  .btn.danger{ background:transparent; color:var(--chili); border:1px solid var(--chili-soft); }
+  .btn.danger:hover{ background:var(--chili-soft); }
+  .btn.small{ padding:5px 10px; font-size:12px; }
+  input, select{ font-family:'Inter',sans-serif; font-size:13px; border:1px solid var(--line); border-radius:5px; padding:8px 10px; background:#fff; color:var(--ink); width:100%; }
+  label{ font-size:12px; font-weight:600; color:var(--ink-soft); display:block; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.04em;}
+  .field{ margin-bottom:13px; }
+  .hint{ font-size:11px; color:var(--ink-soft); margin-top:4px; }
+
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px;}
+  .stat{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:16px; position:relative; overflow:hidden; }
+  .stat .num{ font-family:'Fraunces',serif; font-size:34px; font-weight:600; color:var(--green); line-height:1; }
+  .stat .lbl{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-top:6px; font-weight:600;}
+
+  .entry{ display:flex; align-items:flex-start; gap:14px; padding:14px 4px; border-bottom:1px solid var(--line); }
+  .entry:last-child{ border-bottom:none; }
+  .entry-no{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); min-width:38px; padding-top:3px; }
+  .entry-main{ flex:1; min-width:200px; }
+  .entry-name{ font-family:'Fraunces',serif; font-weight:600; font-size:16px; }
+  .entry-sub{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+  .entry-actions{ display:flex; gap:6px; flex-shrink:0; }
+
+  .tag{ display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; margin:2px 4px 2px 0; letter-spacing:0.01em; }
+  .tag.green{ background:var(--green-soft); color:var(--green);}
+  .tag.terracotta{ background:var(--terracotta-soft); color:var(--terracotta);}
+  .tag.mustard{ background:var(--mustard-soft); color:var(--mustard);}
+  .tag.wheat{ background:var(--wheat-soft); color:var(--wheat);}
+  .tag.sand{ background:var(--sand-soft); color:var(--sand);}
+  .tag.chili{ background:var(--chili-soft); color:var(--chili);}
+  .tag.plum{ background:var(--plum-soft); color:var(--plum);}
+  .tag.amber{ background:var(--amber-soft); color:var(--amber);}
+  .tag.slate{ background:var(--slate-soft); color:var(--slate);}
+  .tag.caramel{ background:var(--caramel-soft); color:var(--caramel);}
+  .tag.olive{ background:var(--olive-soft); color:var(--olive);}
+  .tag.rose{ background:var(--rose-soft); color:var(--rose);}
+  .tag.teal{ background:var(--teal-soft); color:var(--teal);}
+  .tag.lavender{ background:var(--lavender-soft); color:var(--lavender);}
+  .tag.gray{ background:var(--gray-soft); color:var(--gray);}
+  .tag.day{ background:#fff; color:var(--ink); border:1px solid var(--line); }
+
+  .category-block{ margin-bottom:24px; }
+  .category-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .category-head .count{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); }
+  .stamp-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+  .empty{ text-align:center; padding:40px 20px; color:var(--ink-soft); }
+  .empty .display{ font-size:19px; color:var(--ink); margin-bottom:6px;}
+  .empty p{ font-size:13px; margin:0 0 16px; }
+
+  .overlay{ position:fixed; inset:0; background:rgba(43,38,32,0.45); display:flex; align-items:center; justify-content:center; z-index:100; padding:20px; }
+  .modal{ background:var(--paper); border-radius:8px; padding:22px; width:100%; max-width:480px; max-height:85vh; overflow-y:auto; border:1px solid var(--line); }
+  .modal.wide{ max-width:560px; }
+  .modal h2{ font-size:19px; margin-bottom:16px; }
+  .checkbox-grid{ display:flex; flex-wrap:wrap; gap:6px; max-height:170px; overflow-y:auto; border:1px solid var(--line); border-radius:5px; padding:8px; background:#fff; }
+  .chk{ display:flex; align-items:center; gap:5px; font-size:12px; background:var(--card); border-radius:999px; padding:4px 10px 4px 6px; cursor:pointer; user-select:none; }
+  .chk input{ width:auto; margin:0; }
+  .chk.checked{ background:var(--green); color:#fff; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+
+  .toolbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+  .toolbar h2{ font-size:20px; }
+  .search{ max-width:260px; }
+
+  .browse-cols{ display:grid; grid-template-columns: 1fr 1.4fr; gap:18px; }
+  @media (max-width:700px){ .browse-cols{ grid-template-columns:1fr; } }
+  .pick-item{ padding:9px 12px; border-radius:5px; cursor:pointer; font-size:13px; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
+  .pick-item:hover{ background:var(--card); }
+  .pick-item.active{ background:var(--green); color:#fff; }
+  .pick-item .n{ font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.75;}
+
+  .subtabs{ display:flex; gap:8px; margin-bottom:16px;}
+  .subtab{ padding:6px 14px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid var(--line); color:var(--ink-soft);}
+  .subtab.active{ background:var(--green); color:#fff; border-color:var(--green); }
+
+  .maps-link{ font-size:12px; color:var(--green); text-decoration:none; font-weight:600; }
+  .maps-link:hover{ text-decoration:underline; }
+
+  .footer-note{ text-align:center; font-size:11px; color:var(--ink-soft); margin-top:30px; font-family:'IBM Plex Mono',monospace;}
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:var(--line); border-radius:4px; }
+</style>
+
+<div class="app">
+  <div class="header">
+    <div class="header-row">
+      <div>
+        <h1>Organic Bazaar Register</h1>
+        <div class="sub">FARMERS &middot; PRODUCE &middot; GROUP ROUTES &mdash; PUNE</div>
+      </div>
+      <div class="row" style="gap:8px; align-items:center;">
+        <label class="btn ghost-btn small" style="cursor:pointer;">
+          Import CSV
+          <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none;">
+        </label>
+        <button class="btn ghost-btn small" id="exportBtn">Export backup</button>
+        <label class="btn ghost-btn small" style="cursor:pointer;">
+          Import backup
+          <input type="file" id="importInput" accept="application/json" style="display:none;">
+        </label>
+        <div class="stamp-badge" id="farmerCountStamp">0 FARMERS</div>
+      </div>
+    </div>
+  </div>
+  <div id="storageBanner"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="content" id="content"></div>
+  <div class="footer-note">Data is shared with everyone using this app &middot; stored locally to this artifact</div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+
+let CATEGORIES = ['Vegetables','Fruits','Pulses & Daals','Grains & Rice','Wheat & Flour','Masalas & Spices',
+  'Dry Fruits & Nuts','Oils & Ghee','Dairy Products','Jaggery & Sweeteners','Pickles & Chutneys','Bakery','Ready To Eat','Cosmetics','Other'];
+
+const CAT_META = {
+  'Vegetables':          {color:'green'},
+  'Fruits':              {color:'terracotta'},
+  'Pulses & Daals':      {color:'mustard'},
+  'Grains & Rice':       {color:'wheat'},
+  'Wheat & Flour':       {color:'sand'},
+  'Masalas & Spices':    {color:'chili'},
+  'Dry Fruits & Nuts':   {color:'plum'},
+  'Oils & Ghee':         {color:'amber'},
+  'Dairy Products':      {color:'slate'},
+  'Jaggery & Sweeteners':{color:'caramel'},
+  'Pickles & Chutneys':  {color:'olive'},
+  'Bakery':              {color:'rose'},
+  'Ready To Eat':        {color:'teal'},
+  'Cosmetics':           {color:'lavender'},
+  'Other':               {color:'gray'}
+};
+const COLOR_HEX = { green:'#3D5C3A', terracotta:'#B5562D', mustard:'#C68A1F', wheat:'#8C6A4A', sand:'#B79962',
+  chili:'#9C3B2E', plum:'#6B4A6B', amber:'#B8860B', slate:'#4F6B7A', caramel:'#8A5A2B', olive:'#6B7C32',
+  rose:'#B5667A', teal:'#2E7A72', lavender:'#7A5FA3', gray:'#6B655A' };
+const FALLBACK_PALETTE = Object.keys(COLOR_HEX);
+let fallbackIndex = 0;
+
+function getCategoryColor(cat){
+  if(CAT_META[cat]) return CAT_META[cat].color;
+  const color = FALLBACK_PALETTE[fallbackIndex % FALLBACK_PALETTE.length];
+  fallbackIndex++;
+  CAT_META[cat] = {color};
+  if(!CATEGORIES.includes(cat)) CATEGORIES.push(cat);
+  return color;
+}
+
+const WEEKDAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+// farmer: {id, name, phone, produceIds:[], groupIds:[]}
+// produce: {id, name, category}
+// group:   {id, name, admin, adminPhone, mapsLink, schedule:[{day, timing}]}
+let state = { farmers: [], produce: [], groups: [] };
+let currentTab = 'dashboard';
+let browseSub = 'produce';
+let browseSelected = null;
+let farmerSearch = '';
+let storageOK = true;
+
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+async function loadData(){
+  try{
+    if(!window.storage) throw new Error('no storage api');
+    const res = await window.storage.get('bazaar:data', true);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      state.farmers = parsed.farmers || [];
+      state.produce = parsed.produce || [];
+      state.groups = (parsed.groups || []).map(g => ({
+        id: g.id, name: g.name, admin: g.admin||'', adminPhone: g.adminPhone||'',
+        mapsLink: g.mapsLink||'', schedule: g.schedule || (g.days ? g.days.map(d=>({day:d, timing:''})) : [])
+      }));
+      (parsed.produce||[]).forEach(p=>{ if(!CAT_META[p.category]) getCategoryColor(p.category); });
+    }
+  }catch(e){
+    if(!window.storage){ storageOK = false; }
+  }
+}
+
+async function saveData(){
+  try{
+    if(!window.storage) throw new Error('no storage api');
+    const result = await window.storage.set('bazaar:data', JSON.stringify(state), true);
+    if(!result) throw new Error('empty result from storage.set');
+    storageOK = true;
+  }catch(e){
+    console.error('Storage save failed, continuing in-memory only', e);
+    storageOK = false;
+  }
+  renderAll();
+}
+
+function downloadBackup(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'bazaar-register-backup.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function restoreBackup(file){
+  const reader = new FileReader();
+  reader.onload = async (e)=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(!parsed || !Array.isArray(parsed.farmers) || !Array.isArray(parsed.produce) || !Array.isArray(parsed.groups)){
+        alert('That file does not look like a register backup.'); return;
+      }
+      state.farmers = parsed.farmers; state.produce = parsed.produce; state.groups = parsed.groups;
+      await saveData();
+    }catch(err){ alert('Could not read that file. Make sure it is a backup exported from this app.'); }
+  };
+  reader.readAsText(file);
+}
+
+function produceById(id){ return state.produce.find(p=>p.id===id); }
+function groupById(id){ return state.groups.find(g=>g.id===id); }
+function farmersForProduce(pid){ return state.farmers.filter(f=>f.produceIds.includes(pid)); }
+function farmersForGroup(gid){ return state.farmers.filter(f=>f.groupIds.includes(gid)); }
+function scheduleTags(g){
+  if(!g.schedule || !g.schedule.length) return '<span class="entry-sub">No day set</span>';
+  return g.schedule.map(s=>`<span class="tag day">${esc(s.day)}${s.timing?' &middot; '+esc(s.timing):''}</span>`).join('');
+}
+
+/* ---------------- CSV import ---------------- */
+
+function parseCSV(text){
+  text = text.replace(/^\ufeff/, '');
+  const rows = []; let row = [], field = '', inQuotes = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(inQuotes){
+      if(c === '"'){ if(text[i+1] === '"'){ field+='"'; i++; } else inQuotes = false; }
+      else field += c;
+    } else {
+      if(c === '"') inQuotes = true;
+      else if(c === ','){ row.push(field); field=''; }
+      else if(c === '\r'){ /* skip, \n handles row end */ }
+      else if(c === '\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else field += c;
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+
+function normalizeHeader(h){ return h.toLowerCase().replace(/[^a-z0-9]/g,''); }
+
+const HEADER_ALIASES = {
+  farmers:'farmer', farmer:'farmer',
+  group:'group', groupname:'group', groupadmin:'group',
+  admin:'admin', adminname:'admin',
+  adminphonenumber:'adminPhone', adminphone:'adminPhone', phone:'adminPhone', phonenumber:'adminPhone',
+  groupday:'day', day:'day', days:'day',
+  grouptimings:'timing', timing:'timing', timings:'timing',
+  location:'mapsLink', locationlink:'mapsLink', maplink:'mapsLink', maps:'mapsLink',
+  category:'category',
+  produce:'produce', producename:'produce'
+};
+
+function importCSV(file){
+  const reader = new FileReader();
+  reader.onload = async (e)=>{
+    let rows;
+    try{ rows = parseCSV(String(e.target.result)); }
+    catch(err){ alert('Could not parse that CSV file.'); return; }
+    if(rows.length < 2){ alert('That CSV looks empty.'); return; }
+
+    const headerRow = rows[0];
+    const colMap = {};
+    headerRow.forEach((h,i)=>{ const key = HEADER_ALIASES[normalizeHeader(h)]; if(key) colMap[i]=key; });
+    if(!Object.values(colMap).includes('produce')){
+      alert('This CSV needs at least a "Produce" column to import. Check the column headers and try again.');
+      return;
+    }
+
+    let producesCreated=0, groupsCreated=0, farmersCreated=0, farmerLinksAdded=0, rowsWithFarmer=0, rowsProcessed=0;
+
+    for(let r=1; r<rows.length; r++){
+      const raw = rows[r];
+      const data = {};
+      Object.keys(colMap).forEach(idx=>{ data[colMap[idx]] = (raw[idx]||'').trim(); });
+      if(!data.produce) continue;
+      rowsProcessed++;
+
+      const category = data.category || 'Other';
+      getCategoryColor(category);
+      let produceEntry = state.produce.find(p => p.name.toLowerCase()===data.produce.toLowerCase() && p.category.toLowerCase()===category.toLowerCase());
+      if(!produceEntry){
+        produceEntry = {id:uid(), name:data.produce, category};
+        state.produce.push(produceEntry); producesCreated++;
+      }
+
+      let groupEntry = null;
+      if(data.group){
+        groupEntry = state.groups.find(g => g.name.toLowerCase()===data.group.toLowerCase());
+        if(!groupEntry){
+          groupEntry = {id:uid(), name:data.group, admin:data.admin||'', adminPhone:data.adminPhone||'', mapsLink:data.mapsLink||'', schedule:[]};
+          state.groups.push(groupEntry); groupsCreated++;
+        } else {
+          if(!groupEntry.admin && data.admin) groupEntry.admin = data.admin;
+          if(!groupEntry.adminPhone && data.adminPhone) groupEntry.adminPhone = data.adminPhone;
+          if(!groupEntry.mapsLink && data.mapsLink) groupEntry.mapsLink = data.mapsLink;
+        }
+        if(data.day){
+          const dup = groupEntry.schedule.find(s=>s.day.toLowerCase()===data.day.toLowerCase() && s.timing===(data.timing||''));
+          if(!dup) groupEntry.schedule.push({day:data.day, timing:data.timing||''});
+        }
+      }
+
+      if(data.farmer){
+        rowsWithFarmer++;
+        let farmerEntry = state.farmers.find(f => f.name.toLowerCase()===data.farmer.toLowerCase());
+        if(!farmerEntry){
+          farmerEntry = {id:uid(), name:data.farmer, phone:'', produceIds:[], groupIds:[]};
+          state.farmers.push(farmerEntry); farmersCreated++;
+        }
+        if(!farmerEntry.produceIds.includes(produceEntry.id)){ farmerEntry.produceIds.push(produceEntry.id); farmerLinksAdded++; }
+        if(groupEntry && !farmerEntry.groupIds.includes(groupEntry.id)) farmerEntry.groupIds.push(groupEntry.id);
+      }
+    }
+
+    await saveData();
+    openModal(`
+      <div class="overlay" id="overlay">
+        <div class="modal">
+          <h2>Import complete</h2>
+          <div class="entry-sub" style="line-height:1.7; font-size:13px;">
+            Processed <strong>${rowsProcessed}</strong> produce rows (${rowsWithFarmer} linked to a named farmer).<br>
+            Added <strong>${farmersCreated}</strong> new farmers.<br>
+            Added <strong>${producesCreated}</strong> new produce types.<br>
+            Added <strong>${groupsCreated}</strong> new groups.<br>
+            ${rowsProcessed - rowsWithFarmer > 0 ? `<br>${rowsProcessed - rowsWithFarmer} rows had produce but no farmer name — these were added to the produce catalog only.` : ''}
+          </div>
+          <div class="modal-actions"><button class="btn" id="importOk">Done</button></div>
+        </div>
+      </div>
+    `);
+    document.getElementById('importOk').onclick = closeModal;
+    document.getElementById('overlay').onclick = (ev)=>{ if(ev.target.id==='overlay') closeModal(); };
+  };
+  reader.readAsText(file);
+}
+
+/* ---------------- render shell ---------------- */
+
+const TABS = [
+  {id:'dashboard', label:'Dashboard'},
+  {id:'farmers', label:'Farmers'},
+  {id:'produce', label:'Produce'},
+  {id:'groups', label:'Groups & Routes'},
+  {id:'browse', label:'Browse'},
+];
+
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  el.innerHTML = TABS.map(t => `<div class="tab ${t.id===currentTab?'active':''}" data-tab="${t.id}">${t.label}</div>`).join('');
+  el.querySelectorAll('.tab').forEach(t=>{ t.onclick = ()=>{ currentTab = t.dataset.tab; browseSelected=null; renderAll(); }; });
+}
+
+function renderAll(){
+  renderTabs();
+  document.getElementById('farmerCountStamp').textContent = state.farmers.length + (state.farmers.length===1?' FARMER':' FARMERS');
+  const banner = document.getElementById('storageBanner');
+  banner.innerHTML = storageOK ? '' :
+    `<div class="banner">Saving to shared storage isn't working right now — your changes are kept in this browser tab only. Use <strong>Export backup</strong> often so you don't lose anything.</div>`;
+  const c = document.getElementById('content');
+  if(currentTab==='dashboard') c.innerHTML = dashboardHTML();
+  else if(currentTab==='farmers') c.innerHTML = farmersHTML();
+  else if(currentTab==='produce') c.innerHTML = produceHTML();
+  else if(currentTab==='groups') c.innerHTML = groupsHTML();
+  else if(currentTab==='browse') c.innerHTML = browseHTML();
+  bindContentEvents();
+  bindHeaderEvents();
+}
+
+function bindHeaderEvents(){
+  const exportBtn = document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.onclick = downloadBackup;
+  const importInput = document.getElementById('importInput');
+  if(importInput) importInput.onchange = (e)=>{ const f = e.target.files[0]; if(f) restoreBackup(f); e.target.value=''; };
+  const csvInput = document.getElementById('csvInput');
+  if(csvInput) csvInput.onchange = (e)=>{ const f = e.target.files[0]; if(f) importCSV(f); e.target.value=''; };
+}
+
+/* ---------------- dashboard ---------------- */
+
+function dashboardHTML(){
+  if(state.farmers.length===0 && state.produce.length===0 && state.groups.length===0){
+    return `<div class="empty">
+      <div class="display">The register is empty</div>
+      <p>Import your CSV using the button at the top, or load sample data to explore the app first.</p>
+      <button class="btn" id="seedBtn">Load sample data to explore</button>
+    </div>`;
+  }
+  const produceCounts = state.produce.map(p=>({p, n:farmersForProduce(p.id).length})).sort((a,b)=>b.n-a.n);
+  const topProduce = produceCounts.slice(0,8);
+  const noFarmerProduce = produceCounts.filter(x=>x.n===0);
+  const groupCounts = state.groups.map(g=>({g, n:farmersForGroup(g.id).length})).sort((a,b)=>b.n-a.n);
+
+  return `
+  <div class="stats">
+    <div class="stat"><div class="num mono">${state.farmers.length}</div><div class="lbl">Farmers registered</div></div>
+    <div class="stat"><div class="num mono">${state.produce.length}</div><div class="lbl">Produce types</div></div>
+    <div class="stat"><div class="num mono">${state.groups.length}</div><div class="lbl">Groups / routes</div></div>
+    <div class="stat"><div class="num mono">${noFarmerProduce.length}</div><div class="lbl">Produce with no farmer yet</div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1; min-width:280px;">
+      <h3 style="margin-bottom:10px;">Most-supplied produce</h3>
+      ${topProduce.length===0 ? '<div class="entry-sub">No produce logged yet.</div>' : topProduce.map(x=>`
+        <div class="entry" style="padding:8px 0;">
+          <div class="entry-main">
+            <span class="tag ${getCategoryColor(x.p.category)}">${esc(x.p.category)}</span>
+            <div class="entry-name" style="font-size:14px; margin-top:3px;">${esc(x.p.name)}</div>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--ink-soft);">${x.n} farmer${x.n===1?'':'s'}</div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="flex:1; min-width:280px;">
+      <h3 style="margin-bottom:10px;">Groups by farmer turnout</h3>
+      ${groupCounts.length===0 ? '<div class="entry-sub">No groups logged yet.</div>' : groupCounts.map(x=>`
+        <div class="entry" style="padding:8px 0;">
+          <div class="entry-main">
+            <div class="entry-name" style="font-size:14px;">${esc(x.g.name)}</div>
+            <div class="entry-sub" style="margin-top:3px;">${scheduleTags(x.g)}</div>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--ink-soft);">${x.n} farmer${x.n===1?'':'s'}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+
+/* ---------------- farmers ---------------- */
+
+function farmersHTML(){
+  let list = state.farmers.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  if(farmerSearch.trim()){
+    const q = farmerSearch.toLowerCase();
+    list = list.filter(f=> f.name.toLowerCase().includes(q) ||
+      f.produceIds.some(id=>produceById(id) && produceById(id).name.toLowerCase().includes(q)) ||
+      f.groupIds.some(id=>groupById(id) && groupById(id).name.toLowerCase().includes(q)));
+  }
+  return `
+  <div class="toolbar">
+    <h2>Farmers <span class="mono" style="font-size:13px; color:var(--ink-soft);">(${state.farmers.length})</span></h2>
+    <div class="row" style="gap:8px;">
+      <input class="search" id="farmerSearchInput" placeholder="Search name, produce, group..." value="${esc(farmerSearch)}">
+      <button class="btn" id="addFarmerBtn">+ Add farmer</button>
+    </div>
+  </div>
+  <div class="card">
+    ${list.length===0 ? `<div class="empty"><div class="display">No farmers found</div><p>Try a different search, or add a new entry.</p></div>` :
+    list.map((f,i)=>{
+      const produceTags = f.produceIds.map(id=>produceById(id)).filter(Boolean)
+        .map(p=>`<span class="tag ${getCategoryColor(p.category)}">${esc(p.name)}</span>`).join('');
+      const groupTags = f.groupIds.map(id=>groupById(id)).filter(Boolean)
+        .map(g=>`<span class="tag gray">${esc(g.name)}</span>`).join('');
+      return `
+      <div class="entry">
+        <div class="entry-no mono">${String(i+1).padStart(3,'0')}</div>
+        <div class="entry-main">
+          <div class="entry-name">${esc(f.name)}</div>
+          ${f.phone ? `<div class="entry-sub mono">${esc(f.phone)}</div>` : ''}
+          <div style="margin-top:6px;">${produceTags || '<span class="entry-sub">No produce logged</span>'}</div>
+          ${groupTags ? `<div style="margin-top:5px;">${groupTags}</div>` : ''}
+        </div>
+        <div class="entry-actions">
+          <button class="btn secondary small" data-edit-farmer="${f.id}">Edit</button>
+          <button class="btn danger small" data-del-farmer="${f.id}">Delete</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>
+  `;
+}
+
+function farmerFormModal(existing){
+  const isEdit = !!existing;
+  const f = existing || {id:null, name:'', phone:'', produceIds:[], groupIds:[]};
+  const produceByCat = {};
+  CATEGORIES.forEach(c=>produceByCat[c]=[]);
+  state.produce.forEach(p=>{ (produceByCat[p.category]||produceByCat['Other']).push(p); });
+
+  return `
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>${isEdit?'Edit farmer':'Add farmer'}</h2>
+      <div class="field"><label>Name</label><input id="fm_name" value="${esc(f.name)}" placeholder="e.g. Anil Pawar"></div>
+      <div class="field"><label>Phone (optional)</label><input id="fm_phone" value="${esc(f.phone||'')}" placeholder="e.g. 98xxxxxxx0"></div>
+      <div class="field">
+        <label>Produce brought</label>
+        <div class="checkbox-grid" id="fm_produce_grid">
+          ${state.produce.length===0 ? '<div class="entry-sub" style="padding:6px;">Add produce types first in the Produce tab.</div>' :
+          CATEGORIES.filter(c=>produceByCat[c].length).map(c=>
+            produceByCat[c].slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`
+              <label class="chk ${f.produceIds.includes(p.id)?'checked':''}" data-chk-produce="${p.id}">
+                <input type="checkbox" value="${p.id}" ${f.produceIds.includes(p.id)?'checked':''}> ${esc(p.name)}
+              </label>`).join('')
+          ).join('')}
+        </div>
+      </div>
+      <div class="field">
+        <label>Groups / routes visited</label>
+        <div class="checkbox-grid" id="fm_group_grid">
+          ${state.groups.length===0 ? '<div class="entry-sub" style="padding:6px;">Add groups first in the Groups tab.</div>' :
+          state.groups.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`
+            <label class="chk ${f.groupIds.includes(g.id)?'checked':''}" data-chk-group="${g.id}">
+              <input type="checkbox" value="${g.id}" ${f.groupIds.includes(g.id)?'checked':''}> ${esc(g.name)}
+            </label>`).join('')}
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="fm_cancel">Cancel</button>
+        <button class="btn" id="fm_save">${isEdit?'Save changes':'Add farmer'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- produce ---------------- */
+
+function produceHTML(){
+  return `
+  <div class="toolbar">
+    <h2>Produce types <span class="mono" style="font-size:13px; color:var(--ink-soft);">(${state.produce.length})</span></h2>
+    <button class="btn" id="addProduceBtn">+ Add produce</button>
+  </div>
+  ${state.produce.length===0 ? `<div class="empty"><div class="display">No produce logged</div><p>Import your CSV, or add items manually.</p></div>` :
+  CATEGORIES.map(cat=>{
+    const items = state.produce.filter(p=>p.category===cat).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!items.length) return '';
+    const color = getCategoryColor(cat);
+    return `
+    <div class="category-block">
+      <div class="category-head">
+        <div class="stamp-dot" style="background:${COLOR_HEX[color]}"></div>
+        <h3 style="font-size:15px;">${esc(cat)}</h3>
+        <span class="count">${items.length}</span>
+      </div>
+      <div class="card">
+        ${items.map(p=>{
+          const n = farmersForProduce(p.id).length;
+          return `
+          <div class="entry">
+            <div class="entry-main">
+              <div class="entry-name" style="font-size:14px;">${esc(p.name)}</div>
+              <div class="entry-sub">${n} farmer${n===1?'':'s'} bring this</div>
+            </div>
+            <div class="entry-actions">
+              <button class="btn secondary small" data-view-produce="${p.id}">View farmers</button>
+              <button class="btn secondary small" data-edit-produce="${p.id}">Edit</button>
+              <button class="btn danger small" data-del-produce="${p.id}">Delete</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('')}
+  `;
+}
+
+function produceFormModal(existing){
+  const isEdit = !!existing;
+  const p = existing || {id:null, name:'', category:CATEGORIES[0]};
+  return `
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>${isEdit?'Edit produce':'Add produce'}</h2>
+      <div class="field"><label>Name</label><input id="pr_name" value="${esc(p.name)}" placeholder="e.g. Alphonso Mango"></div>
+      <div class="field">
+        <label>Category</label>
+        <select id="pr_category">${CATEGORIES.map(c=>`<option value="${esc(c)}" ${c===p.category?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="pr_cancel">Cancel</button>
+        <button class="btn" id="pr_save">${isEdit?'Save changes':'Add produce'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- groups ---------------- */
+
+function groupsHTML(){
+  return `
+  <div class="toolbar">
+    <h2>Groups & routes <span class="mono" style="font-size:13px; color:var(--ink-soft);">(${state.groups.length})</span></h2>
+    <button class="btn" id="addGroupBtn">+ Add group</button>
+  </div>
+  <div class="card">
+    ${state.groups.length===0 ? `<div class="empty"><div class="display">No groups logged</div><p>Import your CSV, or add the Pune localities the bazaar visits — Kothrud, Pashan, Pimple Saudagar, and so on.</p></div>` :
+    state.groups.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(g=>{
+      const n = farmersForGroup(g.id).length;
+      const linkHTML = g.mapsLink ? (g.mapsLink.startsWith('http') ?
+        `<a class="maps-link" href="${esc(g.mapsLink)}" target="_blank" rel="noopener">View location ↗</a>` :
+        `<span class="entry-sub">${esc(g.mapsLink)}</span>`) : '';
+      return `
+      <div class="entry">
+        <div class="entry-main">
+          <div class="entry-name">${esc(g.name)}</div>
+          ${g.admin ? `<div class="entry-sub" style="margin-top:3px;">Admin: ${esc(g.admin)}${g.adminPhone?' &middot; '+esc(g.adminPhone):''}</div>` : ''}
+          <div style="margin-top:5px;">${scheduleTags(g)}</div>
+          <div class="entry-sub" style="margin-top:5px;">${n} farmer${n===1?'':'s'} visit this group</div>
+          ${linkHTML ? `<div style="margin-top:5px;">${linkHTML}</div>` : ''}
+        </div>
+        <div class="entry-actions">
+          <button class="btn secondary small" data-view-group="${g.id}">View farmers</button>
+          <button class="btn secondary small" data-edit-group="${g.id}">Edit</button>
+          <button class="btn danger small" data-del-group="${g.id}">Delete</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>
+  `;
+}
+
+function groupFormModal(existing){
+  const isEdit = !!existing;
+  const g = existing || {id:null, name:'', admin:'', adminPhone:'', mapsLink:'', schedule:[]};
+  const currentDays = (g.schedule||[]).map(s=>s.day);
+  const currentTiming = (g.schedule && g.schedule[0]) ? g.schedule[0].timing : '';
+  return `
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>${isEdit?'Edit group':'Add group'}</h2>
+      <div class="field"><label>Group / locality name</label><input id="gr_name" value="${esc(g.name)}" placeholder="e.g. Kothrud"></div>
+      <div class="row">
+        <div class="field" style="flex:1; min-width:160px;"><label>Admin name</label><input id="gr_admin" value="${esc(g.admin)}" placeholder="e.g. Pratibha Kolte"></div>
+        <div class="field" style="flex:1; min-width:160px;"><label>Admin phone</label><input id="gr_phone" value="${esc(g.adminPhone)}" placeholder="e.g. 098604 46260"></div>
+      </div>
+      <div class="field"><label>Location (address or maps link)</label><input id="gr_maps" value="${esc(g.mapsLink)}" placeholder="https://maps.app.goo.gl/..."></div>
+      <div class="field">
+        <label>Day(s) the bazaar runs there</label>
+        <div class="checkbox-grid">
+          ${WEEKDAYS.map(d=>`
+            <label class="chk ${currentDays.includes(d)?'checked':''}" data-chk-day="${d}">
+              <input type="checkbox" value="${d}" ${currentDays.includes(d)?'checked':''}> ${d}
+            </label>`).join('')}
+        </div>
+      </div>
+      <div class="field">
+        <label>Timing</label>
+        <input id="gr_timing" value="${esc(currentTiming)}" placeholder="e.g. 7:30 AM - 8:30 AM">
+        <div class="hint">Applied to whichever day(s) are checked above.</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="gr_cancel">Cancel</button>
+        <button class="btn" id="gr_save">${isEdit?'Save changes':'Add group'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- browse ---------------- */
+
+function browseHTML(){
+  const isProduce = browseSub==='produce';
+  const items = isProduce ? state.produce.slice().sort((a,b)=>a.name.localeCompare(b.name)) : state.groups.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const selected = browseSelected && (isProduce? produceById(browseSelected) : groupById(browseSelected));
+  const farmersList = selected ? (isProduce ? farmersForProduce(selected.id) : farmersForGroup(selected.id)) : [];
+
+  return `
+  <div class="subtabs">
+    <div class="subtab ${isProduce?'active':''}" data-browsesub="produce">By produce</div>
+    <div class="subtab ${!isProduce?'active':''}" data-browsesub="group">By group</div>
+  </div>
+  <div class="browse-cols">
+    <div class="card">
+      <h3 style="font-size:14px; margin-bottom:10px;">${isProduce?'Select a produce type':'Select a group'}</h3>
+      ${items.length===0 ? `<div class="entry-sub">Nothing here yet.</div>` :
+      items.map(it=>{
+        const n = isProduce ? farmersForProduce(it.id).length : farmersForGroup(it.id).length;
+        return `<div class="pick-item ${selected && selected.id===it.id?'active':''}" data-pick="${it.id}"><span>${esc(it.name)}</span><span class="n mono">${n}</span></div>`;
+      }).join('')}
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px; margin-bottom:10px;">${selected ? `Farmers ${isProduce?'bringing':'visiting'} ${esc(selected.name)}` : 'Farmers'}</h3>
+      ${!selected ? `<div class="entry-sub">Pick an item on the left to see who's involved.</div>` :
+        farmersList.length===0 ? `<div class="entry-sub">No farmers logged for this yet.</div>` :
+        farmersList.slice().sort((a,b)=>a.name.localeCompare(b.name)).map((f,i)=>`
+          <div class="entry" style="padding:9px 0;">
+            <div class="entry-no mono">${String(i+1).padStart(2,'0')}</div>
+            <div class="entry-main">
+              <div class="entry-name" style="font-size:14px;">${esc(f.name)}</div>
+              ${f.phone ? `<div class="entry-sub mono">${esc(f.phone)}</div>` : ''}
+              ${!isProduce ? '' : `<div class="entry-sub" style="margin-top:3px;">${f.groupIds.map(id=>groupById(id)).filter(Boolean).map(g=>`<span class="tag gray">${esc(g.name)}</span>`).join('')}</div>`}
+            </div>
+          </div>`).join('')
+      }
+    </div>
+  </div>
+  `;
+}
+
+/* ---------------- helpers ---------------- */
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function openModal(html){ document.getElementById('modalRoot').innerHTML = html; }
+function closeModal(){ document.getElementById('modalRoot').innerHTML = ''; }
+
+/* ---------------- event binding ---------------- */
+
+function bindContentEvents(){
+  const c = document.getElementById('content');
+
+  const seedBtn = c.querySelector('#seedBtn');
+  if(seedBtn) seedBtn.onclick = async ()=>{ await loadSampleData(); renderAll(); };
+
+  const search = c.querySelector('#farmerSearchInput');
+  if(search){ search.oninput = (e)=>{ farmerSearch = e.target.value; renderAll(); const el=document.getElementById('farmerSearchInput'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }; }
+
+  const addFarmerBtn = c.querySelector('#addFarmerBtn');
+  if(addFarmerBtn) addFarmerBtn.onclick = ()=> openFarmerModal(null);
+  c.querySelectorAll('[data-edit-farmer]').forEach(b=>{ b.onclick = ()=> openFarmerModal(state.farmers.find(f=>f.id===b.dataset.editFarmer)); });
+  c.querySelectorAll('[data-del-farmer]').forEach(b=>{
+    b.onclick = async ()=>{
+      const f = state.farmers.find(x=>x.id===b.dataset.delFarmer);
+      if(f && confirm(`Remove ${f.name} from the register?`)){ state.farmers = state.farmers.filter(x=>x.id!==f.id); await saveData(); }
+    };
+  });
+
+  const addProduceBtn = c.querySelector('#addProduceBtn');
+  if(addProduceBtn) addProduceBtn.onclick = ()=> openProduceModal(null);
+  c.querySelectorAll('[data-edit-produce]').forEach(b=>{ b.onclick = ()=> openProduceModal(state.produce.find(p=>p.id===b.dataset.editProduce)); });
+  c.querySelectorAll('[data-del-produce]').forEach(b=>{
+    b.onclick = async ()=>{
+      const p = state.produce.find(x=>x.id===b.dataset.delProduce);
+      if(p && confirm(`Delete "${p.name}"? This removes it from any farmers who bring it.`)){
+        state.produce = state.produce.filter(x=>x.id!==p.id);
+        state.farmers.forEach(f=> f.produceIds = f.produceIds.filter(id=>id!==p.id));
+        await saveData();
+      }
+    };
+  });
+  c.querySelectorAll('[data-view-produce]').forEach(b=>{ b.onclick = ()=>{ currentTab='browse'; browseSub='produce'; browseSelected=b.dataset.viewProduce; renderAll(); }; });
+
+  const addGroupBtn = c.querySelector('#addGroupBtn');
+  if(addGroupBtn) addGroupBtn.onclick = ()=> openGroupModal(null);
+  c.querySelectorAll('[data-edit-group]').forEach(b=>{ b.onclick = ()=> openGroupModal(state.groups.find(g=>g.id===b.dataset.editGroup)); });
+  c.querySelectorAll('[data-del-group]').forEach(b=>{
+    b.onclick = async ()=>{
+      const g = state.groups.find(x=>x.id===b.dataset.delGroup);
+      if(g && confirm(`Delete "${g.name}"? This removes it from any farmers who visit it.`)){
+        state.groups = state.groups.filter(x=>x.id!==g.id);
+        state.farmers.forEach(f=> f.groupIds = f.groupIds.filter(id=>id!==g.id));
+        await saveData();
+      }
+    };
+  });
+  c.querySelectorAll('[data-view-group]').forEach(b=>{ b.onclick = ()=>{ currentTab='browse'; browseSub='group'; browseSelected=b.dataset.viewGroup; renderAll(); }; });
+
+  c.querySelectorAll('[data-browsesub]').forEach(b=>{ b.onclick = ()=>{ browseSub = b.dataset.browsesub; browseSelected=null; renderAll(); }; });
+  c.querySelectorAll('[data-pick]').forEach(b=>{ b.onclick = ()=>{ browseSelected = b.dataset.pick; renderAll(); }; });
+}
+
+function openFarmerModal(existing){
+  openModal(farmerFormModal(existing));
+  const root = document.getElementById('modalRoot');
+  root.querySelectorAll('[data-chk-produce]').forEach(label=>{ const input = label.querySelector('input'); input.onchange = ()=> label.classList.toggle('checked', input.checked); });
+  root.querySelectorAll('[data-chk-group]').forEach(label=>{ const input = label.querySelector('input'); input.onchange = ()=> label.classList.toggle('checked', input.checked); });
+  root.querySelector('#fm_cancel').onclick = closeModal;
+  root.querySelector('#overlay').onclick = (e)=>{ if(e.target.id==='overlay') closeModal(); };
+  root.querySelector('#fm_save').onclick = async ()=>{
+    const name = root.querySelector('#fm_name').value.trim();
+    if(!name){ alert("Please enter the farmer's name."); return; }
+    const phone = root.querySelector('#fm_phone').value.trim();
+    const produceIds = Array.from(root.querySelectorAll('[data-chk-produce] input:checked')).map(i=>i.value);
+    const groupIds = Array.from(root.querySelectorAll('[data-chk-group] input:checked')).map(i=>i.value);
+    if(existing){ existing.name=name; existing.phone=phone; existing.produceIds=produceIds; existing.groupIds=groupIds; }
+    else { state.farmers.push({ id: uid(), name, phone, produceIds, groupIds }); }
+    closeModal(); await saveData();
+  };
+}
+
+function openProduceModal(existing){
+  openModal(produceFormModal(existing));
+  const root = document.getElementById('modalRoot');
+  root.querySelector('#pr_cancel').onclick = closeModal;
+  root.querySelector('#overlay').onclick = (e)=>{ if(e.target.id==='overlay') closeModal(); };
+  root.querySelector('#pr_save').onclick = async ()=>{
+    const name = root.querySelector('#pr_name').value.trim();
+    if(!name){ alert('Please enter a produce name.'); return; }
+    const category = root.querySelector('#pr_category').value;
+    if(existing){ existing.name=name; existing.category=category; }
+    else { state.produce.push({ id: uid(), name, category }); }
+    closeModal(); await saveData();
+  };
+}
+
+function openGroupModal(existing){
+  openModal(groupFormModal(existing));
+  const root = document.getElementById('modalRoot');
+  root.querySelectorAll('[data-chk-day]').forEach(label=>{ const input = label.querySelector('input'); input.onchange = ()=> label.classList.toggle('checked', input.checked); });
+  root.querySelector('#gr_cancel').onclick = closeModal;
+  root.querySelector('#overlay').onclick = (e)=>{ if(e.target.id==='overlay') closeModal(); };
+  root.querySelector('#gr_save').onclick = async ()=>{
+    const name = root.querySelector('#gr_name').value.trim();
+    if(!name){ alert('Please enter a group name.'); return; }
+    const admin = root.querySelector('#gr_admin').value.trim();
+    const adminPhone = root.querySelector('#gr_phone').value.trim();
+    const mapsLink = root.querySelector('#gr_maps').value.trim();
+    const timing = root.querySelector('#gr_timing').value.trim();
+    const days = Array.from(root.querySelectorAll('[data-chk-day] input:checked')).map(i=>i.value);
+    const schedule = days.map(d=>({day:d, timing}));
+    if(existing){ existing.name=name; existing.admin=admin; existing.adminPhone=adminPhone; existing.mapsLink=mapsLink; existing.schedule=schedule; }
+    else { state.groups.push({ id: uid(), name, admin, adminPhone, mapsLink, schedule }); }
+    closeModal(); await saveData();
+  };
+}
+
+/* ---------------- sample data ---------------- */
+
+async function loadSampleData(){
+  const veg = {id:uid(), name:'Tomato', category:'Vegetables'};
+  const spinach = {id:uid(), name:'Spinach', category:'Vegetables'};
+  const mango = {id:uid(), name:'Alphonso Mango', category:'Fruits'};
+  const chickoo = {id:uid(), name:'Chikoo', category:'Fruits'};
+  const lemon = {id:uid(), name:'Lemon', category:'Fruits'};
+  const toor = {id:uid(), name:'Toor Daal', category:'Pulses & Daals'};
+  const rice = {id:uid(), name:'Indrayani Rice', category:'Grains & Rice'};
+  const wheat = {id:uid(), name:'Whole Wheat Flour', category:'Wheat & Flour'};
+  const turmeric = {id:uid(), name:'Turmeric Powder', category:'Masalas & Spices'};
+  state.produce = [veg, spinach, mango, chickoo, lemon, toor, rice, wheat, turmeric];
+
+  const kothrud = {id:uid(), name:'Kothrud', admin:'Pratibha Kolte', adminPhone:'098604 46260', mapsLink:'', schedule:[{day:'Sunday', timing:'8:30 AM - 9:45 AM'}]};
+  const pashan = {id:uid(), name:'Pashan', admin:'Supriya Shirbahadurkar', adminPhone:'098903 35358', mapsLink:'', schedule:[{day:'Saturday', timing:'7:30 AM - 8:30 AM'}]};
+  const pimpleSaudagar = {id:uid(), name:'Pimple Saudagar', admin:'Ar. Priya Chaudhari', adminPhone:'096650 26519', mapsLink:'', schedule:[{day:'Wednesday', timing:'7:00 AM - 9:00 AM'}]};
+  state.groups = [kothrud, pashan, pimpleSaudagar];
+
+  state.farmers = [
+    {id:uid(), name:'Anil Pawar', phone:'9800000001', produceIds:[veg.id, spinach.id], groupIds:[kothrud.id, pashan.id]},
+    {id:uid(), name:'Suresh Jadhav', phone:'9800000002', produceIds:[mango.id, chickoo.id], groupIds:[kothrud.id]},
+    {id:uid(), name:'Meera Shinde', phone:'9800000003', produceIds:[lemon.id, veg.id], groupIds:[pimpleSaudagar.id]},
+    {id:uid(), name:'Ramesh Kale', phone:'9800000004', produceIds:[toor.id, rice.id], groupIds:[pashan.id, pimpleSaudagar.id]},
+    {id:uid(), name:'Lata More', phone:'9800000005', produceIds:[wheat.id, turmeric.id], groupIds:[kothrud.id]},
+  ];
+  await saveData();
+}
+
+/* ---------------- init ---------------- */
+
+async function init(){ await loadData(); renderAll(); }
+init();
+
+})();
+</script>
